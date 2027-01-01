@@ -1,0 +1,8 @@
+node_modules
+dist
+.preview
+/TraceLens.zip
+*.log
+.env*
+!.env.example
+*.local

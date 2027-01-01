@@ -1,0 +1,538 @@
+@media (min-width: 1550px) {
+  .dashboard {
+    gap: 24px;
+  }
+  .intro {
+    padding: 34px 0 31px;
+  }
+  .claim {
+    font-size: 16px;
+  }
+  .overview,
+  .signals {
+    padding: 23px 24px;
+  }
+  .signal {
+    font-size: 14px;
+    padding: 8px 0;
+  }
+  .signals h2 {
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 1200px) {
+  .top {
+    gap: 14px;
+  }
+  .shell {
+    width: 94%;
+  }
+  nav {
+    gap: 22px;
+    margin-left: 17px;
+  }
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr) 325px;
+    gap: 16px;
+  }
+  .overview,
+  .signals {
+    padding: 18px;
+  }
+  .overview .image-cover {
+    margin-top: 13px;
+  }
+  .claim {
+    font-size: 14px;
+    margin: 12px 0 16px;
+  }
+  .earliest {
+    margin-top: 17px;
+    padding-top: 14px;
+  }
+  .map-panel {
+    min-height: 536px;
+  }
+  .table-toolbar {
+    gap: 7px;
+  }
+  .legend {
+    gap: 11px 16px;
+  }
+  .legend button {
+    font-size: 11px;
+  }
+  .meta {
+    gap: 10px;
+  }
+}
+@media (max-width: 1000px) {
+  .wordmark {
+    font-size: 21px;
+  }
+  .wordmark img {
+    height: 30px;
+    width: 30px;
+  }
+  .global-search span,
+  .global-search kbd {
+    display: none;
+  }
+  .global-search {
+    height: 35px;
+    width: 35px;
+    background: none;
+    border: none;
+    justify-content: center;
+    padding: 0;
+    color: #515d6b;
+  }
+  .global-search svg {
+    width: 20px;
+    height: 20px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 12px;
+  }
+  .intro {
+    gap: 12px;
+  }
+  .intro-actions {
+    gap: 7px;
+  }
+  .intro-actions .control:not(.icon) {
+    padding: 0 11px;
+  }
+  .meta {
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+  }
+  .meta span {
+    gap: 5px;
+  }
+  .intro h1 {
+    font-size: 22px;
+  }
+  .map-head {
+    height: 57px;
+    padding: 0 14px;
+  }
+  .map-head .small-button span,
+  .visible-count {
+    display: none;
+  }
+  .map-head .small-button {
+    padding: 0;
+    width: 34px;
+  }
+  .legend {
+    gap: 5px 10px;
+    padding: 12px;
+  }
+  .legend button {
+    gap: 5px;
+  }
+  .legend button i {
+    width: 7px;
+    height: 7px;
+  }
+  .playback {
+    gap: 15px;
+    padding: 16px;
+  }
+  .histogram {
+    gap: 1px;
+  }
+  .origin-tag {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+  .table-toolbar {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+  }
+  .searchbox.compact {
+    width: 175px;
+  }
+  .table-toolbar:has(.small-button) h2 {
+    width: 100%;
+  }
+  .table-toolbar:has(.small-button) .spacer {
+    display: none;
+  }
+  .overview,
+  .signals {
+    padding: 16px;
+  }
+  .signals h2 {
+    margin-bottom: 7px;
+  }
+  .signal {
+    font-size: 13px;
+  }
+  .zoom {
+    right: 10px;
+  }
+}
+@media (max-width: 860px) {
+  .top {
+    gap: 9px;
+  }
+  nav {
+    gap: 16px;
+    margin-left: 12px;
+  }
+  nav button {
+    gap: 5px;
+  }
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .insights {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .signals {
+    height: auto;
+  }
+  .intro {
+    padding: 20px 0;
+  }
+  .intro-actions .control:not(.new) span {
+    display: none;
+  }
+  .intro-actions .new {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .map-panel {
+    min-height: 540px;
+  }
+  .map-head {
+    padding: 0 19px;
+  }
+  .map-head .small-button {
+    width: auto;
+    padding: 0 11px;
+  }
+  .map-head .small-button span {
+    display: block;
+  }
+  .legend {
+    gap: 10px 18px;
+  }
+  .legend button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 730px) {
+  .shell {
+    width: calc(100% - 32px);
+  }
+  .top {
+    height: auto;
+    min-height: 62px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    gap: 4px 10px;
+  }
+  nav {
+    width: 100%;
+    order: 5;
+    margin: 4px 0 0;
+    justify-content: space-around;
+    height: 42px;
+    gap: 8px;
+  }
+  nav button {
+    font-size: 12.5px;
+  }
+  .intro {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .intro .stretch {
+    flex-basis: 100%;
+  }
+  .intro-actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .intro-actions .control:not(.new) span {
+    display: inline;
+  }
+  .intro-actions .new {
+    margin-left: auto;
+    gap: 6px;
+  }
+  .intro-actions .control {
+    height: 35px;
+  }
+  .intro-actions .icon.control {
+    width: 35px;
+  }
+  .meta {
+    font-size: 11px;
+    gap: 5px 8px;
+    margin-top: 8px;
+  }
+  .meta .demo {
+    font-size: 11px;
+  }
+  .meta svg {
+    width: 13px;
+    height: 13px;
+  }
+  .insights {
+    display: flex;
+  }
+  .insights > .panel {
+    width: 100%;
+  }
+  .overview .image-cover {
+    max-height: 215px;
+  }
+  .table-toolbar h2 {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+  .table-toolbar .spacer {
+    display: none;
+  }
+  .searchbox.compact {
+    flex: 1;
+  }
+  .graph {
+    min-height: 285px;
+  }
+  .map-panel {
+    min-height: 490px;
+  }
+  .legend {
+    gap: 6px 11px;
+  }
+  .legend button {
+    font-size: 11px;
+  }
+  .table-toolbar select {
+    font-size: 12px;
+    padding: 0 23px 0 8px;
+    background-position: right 5px center;
+  }
+  .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .shell {
+    width: calc(100% - 24px);
+  }
+  .top,
+  .intro {
+    padding-inline: 3px;
+  }
+  nav button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  nav svg {
+    height: 15px;
+    width: 15px;
+  }
+  .intro h1 {
+    font-size: 21px;
+  }
+  .meta {
+    gap: 4px 6px;
+  }
+  .meta span {
+    gap: 3px;
+  }
+  .meta svg {
+    display: none;
+  }
+  .meta .demo {
+    color: #506574;
+  }
+  .map-panel {
+    min-height: 425px;
+  }
+  .map-head {
+    height: 52px;
+    padding: 0 13px;
+    gap: 6px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  .map-head .small-button,
+  .map-head .icon.control {
+    font-size: 12px;
+    height: 30px;
+  }
+  .map-head .small-button {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .graph {
+    min-height: 240px;
+  }
+  .zoom {
+    right: 6px;
+    bottom: 5px;
+  }
+  .zoom button {
+    width: 25px;
+    height: 25px;
+  }
+  .zoom svg {
+    width: 13px;
+  }
+  .origin-tag {
+    font-size: 9px;
+    gap: 4px;
+    padding: 2px 5px;
+  }
+  .origin-tag svg {
+    height: 10px;
+    width: 10px;
+  }
+  .legend {
+    gap: 5px 12px;
+    padding: 9px 8px;
+  }
+  .legend button {
+    font-size: 10px;
+    gap: 4px;
+  }
+  .playback {
+    gap: 12px;
+    padding: 13px;
+  }
+  .play {
+    height: 30px;
+    width: 30px;
+  }
+  .play svg {
+    width: 13px;
+    height: 13px;
+  }
+  .speed {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .ticks {
+    font-size: 9px;
+  }
+  .ticks span:nth-child(even) {
+    display: none;
+  }
+  .histogram {
+    height: 30px;
+  }
+  .table-toolbar .searchbox {
+    flex-basis: 100%;
+  }
+  .modal-body {
+    padding: 0 17px 20px;
+  }
+  .modal-head h2 {
+    font-size: 18px;
+  }
+  .tab-row {
+    gap: 6px;
+  }
+  .tab-row button {
+    font-size: 12px;
+    padding-inline: 0;
+  }
+  .tab-row svg {
+    display: none;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .form .pair:first-of-type {
+    grid-template-columns: 1fr 1fr;
+  }
+  .map-panel.expanded .graph {
+    min-height: 0;
+  }
+  .dashboard {
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 385px) {
+  .intro h1 {
+    font-size: 19px;
+  }
+  .intro-actions .control:not(.new) span,
+  nav svg {
+    display: none;
+  }
+  .meta {
+    font-size: 10px;
+  }
+  .map-head .small-button span {
+    display: none;
+  }
+}
+@media print {
+  header,
+  .intro-actions,
+  .table-panel,
+  .map-head button,
+  .zoom,
+  .play,
+  .speed,
+  .origin-tag::after,
+  .toast,
+  .hint {
+    display: none;
+  }
+  .shell {
+    width: 100%;
+  }
+  .print-only,
+  .dashboard,
+  .insights {
+    display: block;
+  }
+  .dashboard .panel,
+  .reader {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+  .map-panel {
+    min-height: 420px;
+  }
+  .graph {
+    min-height: 280px;
+  }
+  .intro {
+    padding: 0 0 18px;
+  }
+  .overview .image-cover {
+    height: 120px;
+    width: 290px;
+  }
+  .print-only {
+    font-size: 12px;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+}
