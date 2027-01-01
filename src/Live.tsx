@@ -103,7 +103,7 @@ function Setup() {
     <details className="key-setup">
       <summary>Connect direct platform APIs</summary>
       <p>
-        Set these server variables in <code>.env.local</code> in the project folder and restart
+        Set these environment variables in the shell that runs the server and restart
         TraceLens. Keep keys out of the browser. Direct searches can use paid credits or quota.
       </p>
       {Object.entries(instructions).map(([name, [vars, url]]) => (

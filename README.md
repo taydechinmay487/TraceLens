@@ -25,7 +25,7 @@ Each service has a limited result window. Search results are candidates and may 
 
 ### Direct platform access
 
-Copy [the server template](.env.example) to `.env.local` in the project root. Set only the keys you have, restart the server, and check the **API** badges in the platform selector. Store secrets on the server only. Never use a `VITE_` prefix. A badge reports configuration. Running a search confirms provider access.
+Set the environment variables for your chosen providers in the shell that runs TraceLens, then restart the server. Keep credentials on the server and avoid the `VITE_` prefix. The **API** badges in the platform selector indicate which providers are configured. Run a search to confirm access.
 
 | Service | With credentials | Without credentials |
 | --- | --- | --- |

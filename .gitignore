@@ -4,5 +4,4 @@ dist
 /TraceLens.zip
 *.log
 .env*
-!.env.example
 *.local
