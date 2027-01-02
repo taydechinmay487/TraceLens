@@ -1,5 +1,7 @@
 # TraceLens
 
+**[Try TraceLens live](https://tracelens-8x65.onrender.com)** — Paste a claim or public link to trace how it spread.
+
 TraceLens is a research workspace for tracing how a claim moves between sources. It opens with a fictional aurora investigation. The sample accounts, publication times and citations are simulated. The image is AI-generated. Demo records are kept separate from user investigations.
 
 ## Run with Docker
