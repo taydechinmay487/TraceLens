@@ -2,6 +2,7 @@ node_modules
 dist
 .preview
 /TraceLens.zip
+/tracelens-linux-amd64.tar.gz
 *.log
 .env*
 *.local

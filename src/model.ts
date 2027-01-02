@@ -45,6 +45,7 @@ export interface Source {
     | 'Manual'
     | 'Imported'
     | 'Google News'
+    | 'Bing News'
     | 'Hacker News'
     | 'Bluesky'
     | 'X API'
@@ -260,7 +261,8 @@ export function analyze(input: Source[]) {
     direct.filter((e) => e.to.platform !== origin.platform).map((e) => e.to.platform),
   )
   const indexed =
-    origin && !['Manual', 'Imported', 'Google News', 'Page metadata', 'X embed'].includes(origin.via)
+    origin &&
+    !['Manual', 'Imported', 'Google News', 'Bing News', 'Page metadata', 'X embed'].includes(origin.via)
   const possible = sources.filter((s) => s !== origin && s.time <= origin.time)
   const tied = possible.length > 0
   if (tied)

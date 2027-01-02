@@ -1,7 +1,7 @@
 import { decodeHTML } from 'entities'
 import { httpUrl, unique } from '../src/model.ts'
 import { type Match, type Channel, type Coverage, socialId, urlKey } from '../src/trace.ts'
-import { parseNews, parseStories } from './search.ts'
+import { newsFeed, parseStories } from './search.ts'
 
 export type Credentials = {
   X_BEARER_TOKEN?: string
@@ -47,14 +47,14 @@ export function describe(channel: Channel, env: Credentials): Coverage {
           : 'API',
     detail: !direct
       ? channel === 'Reddit'
-        ? 'Public link previews and limited index coverage. Add approved OAuth access for post search.'
-        : 'Google News index and public link previews. Add API access for direct search.'
+        ? 'Public previews and limited Google or Bing News results. Direct search needs approved OAuth access.'
+        : 'Google or Bing News results and public previews. Direct search needs API access.'
       : {
           X: 'Recent posts, replies and referenced posts from the last seven days of search.',
           Reddit: 'Submissions and linked crossposts.',
           YouTube: 'Videos ordered by publication date.',
           'Hacker News': 'Newest matching stories.',
-          'Google News': 'Headlines from the US English feed.',
+          'Google News': 'Google News headlines, with Bing News if Google is unavailable.',
           Mastodon: 'Public hashtag timeline on mastodon.social.',
         }[channel],
   }
@@ -78,7 +78,8 @@ export async function read(url: string, init: RequestInit = {}) {
   const reader = response.body?.getReader()
   if (!reader) throw new Error()
   let total = 0
-  const parts: Uint8Array[] = []
+  const decoder = new TextDecoder()
+  let text = ''
   while (true) {
     const { value, done } = await reader.read()
     if (done) break
@@ -87,9 +88,9 @@ export async function read(url: string, init: RequestInit = {}) {
       await reader.cancel()
       throw new Error('Response exceeds size limit.')
     }
-    parts.push(value)
+    text += decoder.decode(value, { stream: true })
   }
-  return Buffer.concat(parts).toString('utf8')
+  return text + decoder.decode()
 }
 export const json = async <T>(url: string, init?: RequestInit): Promise<T> =>
   JSON.parse(await read(url, init))
@@ -223,8 +224,7 @@ async function reddit(env: Credentials, query: string, fullname?: string) {
           method: 'POST',
           headers: {
             'User-Agent': agent,
-            Authorization:
-              'Basic ' + Buffer.from(key + ':' + env.REDDIT_CLIENT_SECRET).toString('base64'),
+            Authorization: 'Basic ' + btoa(key + ':' + env.REDDIT_CLIENT_SECRET),
             'Content-Type': 'application/x-www-form-urlencoded',
           },
           body: 'grant_type=client_credentials',
@@ -308,13 +308,13 @@ async function mastodon(topic: string) {
     .filter(validHit)
 }
 const domains = { X: 'x.com', Reddit: 'reddit.com', YouTube: 'youtube.com' }
-export async function indexed(query: string, site?: keyof typeof domains) {
+export async function indexed(query: string, site?: keyof typeof domains, coverage?: Coverage) {
   const q = (site ? 'site:' + domains[site] + ' ' : '') + query
-  const news = parseNews(
-    await read(
-      'https://news.google.com/rss/search' + params({ q, hl: 'en-US', gl: 'US', ceid: 'US:en' }),
-    ),
-  )
+  const { hits: news, via } = await newsFeed(q)
+  if (coverage)
+    coverage.detail =
+      (via === 'Bing News' ? 'Google News unavailable. ' : '') +
+      (site ? 'Limited ' + site + ' coverage through ' + via + '.' : 'Headlines from ' + via + '.')
   return news.filter((s) => !site || s.platform === site).slice(0, 40)
 }
 export async function directSeed(url: URL, env: Credentials) {
@@ -368,11 +368,12 @@ export async function fetchChannel(
   env: Credentials,
   tag: string,
   seed?: URL,
+  coverage?: Coverage,
 ) {
-  if (channel === 'Google News') return indexed(query)
+  if (channel === 'Google News') return indexed(query, undefined, coverage)
   if (channel === 'Mastodon') return mastodon(tag)
   if (channel === 'Hacker News') return hackerNews(query, seed)
-  if (!configured(channel, env)) return indexed(query, channel)
+  if (!configured(channel, env)) return indexed(query, channel, coverage)
   const post = seed && socialId(seed)
   if (channel === 'X') return xApi(env, query, undefined, post?.channel === 'X' ? post.id : undefined)
   if (channel === 'Reddit') return reddit(env, query)

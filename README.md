@@ -1,6 +1,27 @@
 # TraceLens
 
-TraceLens is a local research workspace for tracing how a claim moves between sources. It opens with a fictional aurora investigation. The sample accounts, publication times and citations are simulated. The image is AI-generated. Demo records are kept separate from user investigations.
+TraceLens is a research workspace for tracing how a claim moves between sources. It opens with a fictional aurora investigation. The sample accounts, publication times and citations are simulated. The image is AI-generated. Demo records are kept separate from user investigations.
+
+## Run with Docker
+
+```sh
+docker compose up --build -d
+```
+
+Open [TraceLens on port 8080](http://127.0.0.1:8080). The container serves the dashboard and both search endpoints. Check `docker compose ps` for health, or stop it with `docker compose down`. The Compose port is accessible only from this computer.
+
+The [Docker workflow](https://github.com/taydechinmay487/TraceLens/actions/workflows/docker.yml) builds and tests the Linux AMD64 image. To use the downloaded image, unzip the artifact, then run these commands.
+
+```sh
+docker load -i tracelens-linux-amd64.tar.gz
+docker run --rm -p 127.0.0.1:8080:8080 tracelens:latest
+```
+
+### Host the container
+
+[Deploy TraceLens on Render](https://render.com/deploy?repo=https://github.com/taydechinmay487/TraceLens) using the included `render.yaml`. The blueprint requests a free Docker web service with health checks at `/healthz`. Automatic redeploys are off. On other hosts, build the root Dockerfile and route HTTPS to the container's `PORT` (default 8080). The built-in server runs as an unprivileged user and only serves the compiled app and API routes.
+
+No API credentials are required for public indexes. Search terms for news or unconfigured social platforms go to Google News and fall back to Bing News on feed errors. Search coverage identifies the index used. The server accepts optional provider credentials at runtime. Anyone who can use the service could consume their quotas. Set provider limits before enabling paid access. Investigations stay in each browser. Export them as JSON before switching hostnames.
 
 ## Run locally
 
@@ -11,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Open [TraceLens](http://127.0.0.1:5173). For a compiled local preview, run `npm run build` followed by `npm run preview`. Serving the files in `dist` alone omits the live search middleware in `vite.config.ts`.
+Open [TraceLens](http://127.0.0.1:5173). For production, run `npm run build` followed by `npm start`. The default address outside Docker is [127.0.0.1:8080](http://127.0.0.1:8080). Run `node tests/production.mjs` to check a running instance, or add `--live` to include public searches. Serving only the files in `dist` omits the live search API.
 
 Keeping the same browser profile, hostname and port matters. Investigations are stored in IndexedDB on the current origin. Bookmarks and preferences use local storage. Clearing site data removes them. There is no account, remote sync, background crawler or continuous monitoring service.
 

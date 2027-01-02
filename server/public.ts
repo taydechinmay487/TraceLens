@@ -16,6 +16,7 @@ export function publicLink(value: string) {
     url.port ||
     !['https:', 'http:'].includes(url.protocol) ||
     !url.hostname.includes('.') ||
+    url.hostname.endsWith('.') ||
     /\.(local|localhost|internal|home|test|invalid|lan)$/i.test(url.hostname) ||
     ipaddr.isValid(url.hostname.replace(/^\[|\]$/g, ''))
   )

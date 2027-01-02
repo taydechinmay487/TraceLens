@@ -178,6 +178,27 @@ test('index attribution uses the publisher domain and avoids wrong platform labe
   assert.equal(parseNews(rss)[0].platform, 'YouTube')
   assert.equal(parseNews(rss.replace('www.youtube.com', 'example.org'))[0].platform, 'News')
 })
+test('a feed failure keeps Bing News results separate from direct API evidence', async (t) => {
+  const link = 'https://x.com/sky/status/12345'
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    if (new URL(url).hostname === 'news.google.com') return new Response('unavailable', { status: 503 })
+    assert.equal(new URL(url).hostname, 'www.bing.com')
+    return new Response(
+      '<rss><channel><item><title>Town hall reopened</title><News:Source>X</News:Source><link>http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;url=' +
+        encodeURIComponent(link) +
+        '&amp;id=1</link><pubDate>' +
+        day +
+        '</pubDate></item></channel></rss>',
+    )
+  })
+  const { hits, trace } = await traceQuery('Town hall reopened', ['X'])
+  assert.equal(hits.length, 1)
+  assert.equal(hits[0].url, link)
+  assert.equal(hits[0].platform, 'X')
+  assert.equal(hits[0].via, 'Bing News')
+  assert.equal(trace.coverage[0].state, 'limited')
+  assert.match(trace.coverage[0].detail, /Bing News/)
+})
 test('shared links are not counted as citations and a repeat never links to itself', () => {
   const records = [1, 2].map((i) => ({
     id: String(i),

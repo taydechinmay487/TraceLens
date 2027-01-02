@@ -588,8 +588,9 @@ export function Methods() {
       <p>
         A trace uses dated matches from the selected services. Index coverage can be sparse or delayed.
         Public links go to the corresponding site for metadata and search terms go to the selected
-        providers. Automatic checks run while the investigation is open and visible. Investigations stay
-        in this browser. Export records before clearing site data.
+        providers. News and index searches use Bing News if Google News is unavailable. Automatic checks
+        run while the investigation is open and visible. Investigations stay in this browser. Export
+        records before clearing site data.
       </p>
     </div>
   )

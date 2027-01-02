@@ -215,7 +215,14 @@ export async function traceQuery(
       const coverage = describe(channel, env)
       let hits: Match[] = []
       try {
-        const found = await fetchChannel(channel, query, env, tag, seed ? new URL(seed.url) : url)
+        const found = await fetchChannel(
+          channel,
+          query,
+          env,
+          tag,
+          seed ? new URL(seed.url) : url,
+          coverage,
+        )
         if (channel === 'Mastodon') coverage.detail = 'Public #' + tag + ' timeline on mastodon.social.'
         const reasons = new Map<string, string>()
         for (const hit of found) {
@@ -288,7 +295,7 @@ export function createHandler(env: Credentials) {
         req.headers['x-tracelens'] !== '1' ||
         (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)
       )
-        throw new PublicError('Use the local TraceLens app to search.')
+        throw new PublicError('Use the TraceLens app to search.')
       let body = ''
       req.setEncoding('utf8')
       for await (const chunk of req) {

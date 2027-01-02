@@ -264,7 +264,7 @@ export default function Ingest({
                         setFeeds(feeds.includes(f) ? feeds.filter((x) => x !== f) : [...feeds, f])
                       }
                     />
-                    {f}
+                    {f === 'Google News' ? 'Google News / Bing News' : f}
                   </label>
                 ))}
               </div>

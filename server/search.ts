@@ -22,30 +22,41 @@ export function indexPlatform(domain?: string) {
   if (hostname === 'reddit.com') return 'Reddit'
   return 'News'
 }
-export function parseNews(xml: string): Hit[] {
+export function parseNews(xml: string, via: 'Google News' | 'Bing News' = 'Google News'): Hit[] {
   const channel = parser.parse(xml).rss?.channel
   if (!channel) throw new Error('Invalid RSS')
   return list<{
     source?: string | { '#text': string; '@_url'?: string }
+    'News:Source'?: string
     title: string
     link: string
     pubDate: string
   }>(channel.item)
     .map((s): Hit => {
-      const platform = indexPlatform(typeof s.source === 'object' ? s.source['@_url'] : undefined)
-      const publisher = decodeHTML(clean(typeof s.source === 'object' ? s.source['#text'] : s.source))
+      let url = httpUrl(decodeHTML(clean(s.link)))
+      if (url && via === 'Bing News') {
+        const wrapper = new URL(url)
+        if (wrapper.hostname === 'www.bing.com' && wrapper.pathname === '/news/apiclick.aspx')
+          url = httpUrl(wrapper.searchParams.get('url'))
+      }
+      const platform = indexPlatform(
+        via === 'Bing News' ? url : typeof s.source === 'object' ? s.source['@_url'] : undefined,
+      )
+      const publisher = decodeHTML(
+        clean(s['News:Source'] || (typeof s.source === 'object' ? s.source['#text'] : s.source)),
+      )
       const title = decodeHTML(clean(s.title))
       return {
         text:
           publisher && title.endsWith(' - ' + publisher) ? title.slice(0, -publisher.length - 3) : title,
         author: platform === 'News' ? publisher || 'News publisher' : platform + ' · Indexed result',
-        via: 'Google News',
+        via,
         platform,
         type: platform === 'News' ? 'Article' : platform === 'YouTube' ? 'Video' : 'Post',
         evidence:
-          'Date and headline from Google News. Open the indexed link to check the original publication.',
+          'Date and headline from ' + via + '. Open the indexed link to check the original publication.',
         time: Date.parse(s.pubDate),
-        url: httpUrl(s.link),
+        url,
       }
     })
     .filter(valid)
@@ -72,37 +83,64 @@ export function parseStories(hits: Story[]): Hit[] {
     .filter(valid)
 }
 
-const providers = {
-  'Google News': {
-    url: (q: string) => 'https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=' + q,
-    parse: parseNews,
-  },
-  'Hacker News': {
-    url: (q: string) =>
-      'https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=40&query=' + q,
-    parse: (s: string) => parseStories(JSON.parse(s).hits),
-  },
+async function feedText(url: string, timeout: number) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(timeout), redirect: 'error' })
+  if (!response.ok || !response.body) {
+    await response.body?.cancel()
+    throw new Error('Feed unavailable')
+  }
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let size = 0
+  let body = ''
+  while (true) {
+    const { value, done } = await reader.read()
+    if (done) return body + decoder.decode()
+    size += value.length
+    if (size > 3_000_000) {
+      await reader.cancel()
+      throw new Error('Feed too large')
+    }
+    body += decoder.decode(value, { stream: true })
+  }
 }
-export const feeds = Object.keys(providers)
+export async function newsFeed(term: string) {
+  const q = encodeURIComponent(term)
+  try {
+    const rss = await feedText(
+      'https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=' + q,
+      4000,
+    )
+    return { hits: parseNews(rss), via: 'Google News' }
+  } catch {
+    const rss = await feedText('https://www.bing.com/news/search?format=rss&q=' + q, 6000)
+    return { hits: parseNews(rss, 'Bing News'), via: 'Bing News' }
+  }
+}
+export const feeds = ['Google News', 'Hacker News']
 export async function search(term: string, selected: string[]) {
   const failures: string[] = [],
     entries: Hit[] = []
   await Promise.all(
-    Object.entries(providers)
-      .filter(([name]) => selected.includes(name))
-      .map(async ([name, provider]) => {
+    feeds
+      .filter((name) => selected.includes(name))
+      .map(async (name) => {
         try {
-          const response = await fetch(provider.url(encodeURIComponent(term)), {
-            signal: AbortSignal.timeout(10000),
-            redirect: 'error',
-          })
-          if (!response.ok) throw new Error(String(response.status))
-          const body = await response.text()
-          if (body.length > 3000000) throw new Error('Response too large')
-          const rows = provider.parse(body).sort(timeSort).slice(0, 40)
-          entries.push(...rows)
+          const rows =
+            name === 'Google News'
+              ? (await newsFeed(term)).hits
+              : parseStories(
+                  JSON.parse(
+                    await feedText(
+                      'https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=40&query=' +
+                        encodeURIComponent(term),
+                      10000,
+                    ),
+                  ).hits,
+                )
+          entries.push(...rows.sort(timeSort).slice(0, 40))
         } catch {
-          failures.push(name)
+          failures.push(name === 'Google News' ? 'Google News and Bing News' : name)
         }
       }),
   )

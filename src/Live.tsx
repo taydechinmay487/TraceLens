@@ -36,7 +36,7 @@ export async function requestTrace(input: string, selected: Channel[], signal: A
     body: JSON.stringify({ input, channels: selected }),
   })
   if (!response.headers.get('content-type')?.includes('application/json'))
-    throw new Error('Run the local server to use live tracing.')
+    throw new Error('The tracing service is unavailable. Try again in a moment.')
   const result = await response.json()
   if (!response.ok) throw new Error(result.error || 'The search was unsuccessful.')
   return result as TraceResult
@@ -85,7 +85,8 @@ function CoverageDetails({
           )}
           <Brand size={29} platform={logo(c.channel)} />
           <span className="stretch">
-            <strong>{c.channel}</strong> <span className={'method ' + c.method}>{c.method}</span>
+            <strong>{c.channel === 'Google News' ? 'News' : c.channel}</strong>{' '}
+            <span className={'method ' + c.method}>{c.method}</span>
             <small>{c.detail}</small>
           </span>
           {!toggle && (
@@ -103,8 +104,8 @@ function Setup() {
     <details className="key-setup">
       <summary>Connect direct platform APIs</summary>
       <p>
-        Set these environment variables in the shell that runs the server and restart
-        TraceLens. Keep keys out of the browser. Direct searches can use paid credits or quota.
+        The site owner can configure these variables as server secrets. Keep keys out of the browser.
+        Direct searches can use paid credits or quota.
       </p>
       {Object.entries(instructions).map(([name, [vars, url]]) => (
         <p key={name}>
@@ -282,7 +283,7 @@ export function StartTrace({
         <Modal title="Search coverage" close={() => showSettings(false)}>
           <p className="note">
             Choose where to search. An index can miss recent posts. Only public links should be
-            submitted. TraceLens sends the extracted keywords to selected providers.
+            submitted. News and index searches use Google News, with Bing News as a fallback.
           </p>
           <CoverageDetails
             list={
